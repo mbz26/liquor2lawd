@@ -1,0 +1,68 @@
+{
+  "planPath": "docs/superpowers/plans/2026-07-18-liquor2lawd.md",
+  "tasks": [
+    {
+      "id": 7,
+      "subject": "Task 1: Scaffold Next.js app with Vitest",
+      "status": "pending",
+      "description": "**Goal:** Running Next.js TS/Tailwind app with Vitest wired up and a passing smoke test.\n\n**Files:**\n- Create: Next.js scaffold at repo root, vitest.config.ts, tests/setup.test.ts\n- Modify: package.json (test scripts)\n\n**Acceptance Criteria:**\n- npm run dev serves default page\n- npm test passes\n- docs/ and git history preserved\n\n**Verify:** npm test && npm run build\n\n```json:metadata\n{\"files\": [\"vitest.config.ts\", \"tests/setup.test.ts\", \"package.json\"], \"verifyCommand\": \"npm test && npm run build\", \"acceptanceCriteria\": [\"npm run dev serves default page\", \"npm test passes\", \"docs/ and git history preserved\"]}\n```"
+    },
+    {
+      "id": 8,
+      "subject": "Task 2: Types, tiers, and drinks catalog with validation tests",
+      "status": "pending",
+      "blockedBy": [7],
+      "description": "**Goal:** Core domain types, four verdict tiers, full 20-drink catalog, with data-validation tests.\n\n**Files:**\n- Create: lib/types.ts, data/tiers.ts, data/drinks.ts\n- Test: tests/data.test.ts\n\n**Acceptance Criteria:**\n- 20 drinks across 5 categories with all fields\n- 4 tiers ascending minScore 0/5/13/25\n- validation tests pass (unique slug ids, sinfulness 1-10, >=1 sin, flavor text)\n\n**Verify:** npm test -- tests/data.test.ts\n\n```json:metadata\n{\"files\": [\"lib/types.ts\", \"data/tiers.ts\", \"data/drinks.ts\", \"tests/data.test.ts\"], \"verifyCommand\": \"npm test -- tests/data.test.ts\", \"acceptanceCriteria\": [\"20 drinks across 5 categories\", \"4 tiers ascending minScore 0/5/13/25\", \"validation tests pass\"]}\n```"
+    },
+    {
+      "id": 9,
+      "subject": "Task 3: KJV verse library with cross-reference tests",
+      "status": "pending",
+      "blockedBy": [8],
+      "description": "**Goal:** 28-verse KJV library tagged by tier and sin with application templates; tests prove tier and sin coverage.\n\n**Files:**\n- Create: data/verses.ts\n- Test: tests/verses.test.ts\n\n**Acceptance Criteria:**\n- every tier >=3 verses\n- every drink sin covered by >=1 verse\n- templates only use {drink}/{qty}/{unit}\n\n**Verify:** npm test -- tests/verses.test.ts\n\n```json:metadata\n{\"files\": [\"data/verses.ts\", \"tests/verses.test.ts\"], \"verifyCommand\": \"npm test -- tests/verses.test.ts\", \"acceptanceCriteria\": [\"every tier >=3 verses\", \"every drink sin covered\", \"templates use only known placeholders\"]}\n```"
+    },
+    {
+      "id": 10,
+      "subject": "Task 4: Verdict engine with unit tests",
+      "status": "pending",
+      "blockedBy": [9],
+      "description": "**Goal:** Pure deterministic engine (drinkId, qty) -> Verdict | null with clamping, tier mapping, sin-weighted verse selection, template rendering.\n\n**Files:**\n- Create: lib/verdict.ts\n- Test: tests/verdict.test.ts\n\n**Acceptance Criteria:**\n- red-wine x1 -> blessed; tequila-shot x5 -> repent\n- qty clamped 1-20, beyondReckoning flag above 20\n- null on unknown drink / non-integer qty\n- invariant: 2-3 rendered verses for every drink x qty\n- deterministic\n\n**Verify:** npm test -- tests/verdict.test.ts\n\n```json:metadata\n{\"files\": [\"lib/verdict.ts\", \"tests/verdict.test.ts\"], \"verifyCommand\": \"npm test -- tests/verdict.test.ts\", \"acceptanceCriteria\": [\"canonical verdicts correct\", \"clamping with beyondReckoning\", \"null on bad input\", \"2-3 rendered verses invariant\", \"deterministic\"]}\n```"
+    },
+    {
+      "id": 11,
+      "subject": "Task 5: Basilica theme — layout, fonts, global styles, seal",
+      "status": "pending",
+      "blockedBy": [7],
+      "description": "**Goal:** Site-wide Vatican look: fonts, palette, ornament/animation classes, header seal + tagline, footer.\n\n**Files:**\n- Modify: app/layout.tsx, app/globals.css\n- Create: components/Seal.tsx\n- Test: tests/seal.test.tsx\n\n**Acceptance Criteria:**\n- Cinzel + EB Garamond via next/font\n- ornament classes defined (parchment-panel, stained-frame, gilt, illuminated, reveal animations, wax-seal, theme-*)\n- header/footer chrome\n- prefers-reduced-motion respected\n\n**Verify:** npm test -- tests/seal.test.tsx && npm run build\n\n```json:metadata\n{\"files\": [\"app/layout.tsx\", \"app/globals.css\", \"components/Seal.tsx\", \"tests/seal.test.tsx\"], \"verifyCommand\": \"npm test -- tests/seal.test.tsx && npm run build\", \"acceptanceCriteria\": [\"fonts via next/font\", \"ornament classes defined\", \"header/footer chrome\", \"reduced-motion respected\"]}\n```"
+    },
+    {
+      "id": 12,
+      "subject": "Task 6: Confession booth home page",
+      "status": "pending",
+      "blockedBy": [10, 11],
+      "description": "**Goal:** / picker: category tabs -> stained-glass drink cards -> qty stepper (1-20) -> FACE JUDGMENT link to /verdict/{drinkId}/{qty}.\n\n**Files:**\n- Modify: app/page.tsx\n- Test: tests/home.test.tsx\n\n**Acceptance Criteria:**\n- 5 categories selectable, cards show name + flavor text\n- stepper bounded 1-20\n- judgment link disabled until selection, then correct href\n\n**Verify:** npm test -- tests/home.test.tsx\n\n```json:metadata\n{\"files\": [\"app/page.tsx\", \"tests/home.test.tsx\"], \"verifyCommand\": \"npm test -- tests/home.test.tsx\", \"acceptanceCriteria\": [\"5 categories selectable\", \"stepper bounded 1-20\", \"judgment link built from selection\"]}\n```"
+    },
+    {
+      "id": 13,
+      "subject": "Task 7: Verdict page with theatrical reveal and error handling",
+      "status": "pending",
+      "blockedBy": [10, 11],
+      "description": "**Goal:** /verdict/[drinkId]/[qty] server component validates params + runs engine; VerdictReveal staged sermon with optional synthesized organ chord; church-voiced 404.\n\n**Files:**\n- Create: app/verdict/[drinkId]/[qty]/page.tsx, components/VerdictReveal.tsx, lib/organ.ts, app/not-found.tsx, placeholder components/ShareButton.tsx\n- Test: tests/verdict-reveal.test.tsx\n\n**Acceptance Criteria:**\n- valid URL renders tier + 2-3 verses + benediction\n- invalid params 404 with church copy\n- qty > 20 shows beyond-reckoning line\n- sound off by default, WebAudio chord on toggle\n\n**Verify:** npm test -- tests/verdict-reveal.test.tsx\n\n```json:metadata\n{\"files\": [\"app/verdict/[drinkId]/[qty]/page.tsx\", \"components/VerdictReveal.tsx\", \"components/ShareButton.tsx\", \"lib/organ.ts\", \"app/not-found.tsx\", \"tests/verdict-reveal.test.tsx\"], \"verifyCommand\": \"npm test -- tests/verdict-reveal.test.tsx\", \"acceptanceCriteria\": [\"verdict renders tier+verses+benediction\", \"invalid params 404\", \"beyond-reckoning line when clamped\", \"sound off by default\"]}\n```"
+    },
+    {
+      "id": 14,
+      "subject": "Task 8: Share button and OG share cards",
+      "status": "pending",
+      "blockedBy": [13],
+      "description": "**Goal:** Real share flow (navigator.share -> clipboard -> visible URL) and stained-glass OG image per verdict URL.\n\n**Files:**\n- Modify: components/ShareButton.tsx\n- Create: app/verdict/[drinkId]/[qty]/opengraph-image.tsx\n- Test: tests/share.test.tsx\n\n**Acceptance Criteria:**\n- native share when available\n- clipboard fallback with confirmation copy\n- visible selectable URL on clipboard failure\n- OG image 200 with tier/drink/verse at 1200x630\n\n**Verify:** npm test -- tests/share.test.tsx\n\n```json:metadata\n{\"files\": [\"components/ShareButton.tsx\", \"app/verdict/[drinkId]/[qty]/opengraph-image.tsx\", \"tests/share.test.tsx\"], \"verifyCommand\": \"npm test -- tests/share.test.tsx\", \"acceptanceCriteria\": [\"native share when available\", \"clipboard fallback with confirmation\", \"visible URL on failure\", \"OG image 200 at 1200x630\"]}\n```"
+    },
+    {
+      "id": 15,
+      "subject": "Task 9: Full verification pass",
+      "status": "pending",
+      "blockedBy": [12, 13, 14],
+      "description": "**Goal:** Lint, full test suite, production build, and manual route checklist all green; deploy-ready.\n\n**Files:**\n- Modify: only if fixes needed\n\n**Acceptance Criteria:**\n- lint clean\n- all tests pass\n- build succeeds\n- manual route checklist verified\n\n**Verify:** npm run lint && npm test && npm run build\n\n```json:metadata\n{\"files\": [], \"verifyCommand\": \"npm run lint && npm test && npm run build\", \"acceptanceCriteria\": [\"lint clean\", \"all tests pass\", \"build succeeds\", \"manual route checklist verified\"]}\n```"
+    }
+  ],
+  "lastUpdated": "2026-07-18"
+}
