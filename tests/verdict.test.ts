@@ -62,6 +62,15 @@ describe('computeVerdict', () => {
     const refs = computeVerdict('tequila-shot', 5)!.verses.map(x => x.ref)
     expect(refs).toEqual(['Galatians 5:19-21', '1 Peter 4:3', 'Romans 13:13'])
   })
+  it('never renders redundant unit-in-name phrasing in explanations', () => {
+    for (const drinkId of ['tequila-shot', 'vodka-shot']) {
+      for (let qty = 1; qty <= 20; qty++) {
+        for (const v of computeVerdict(drinkId, qty)!.verses) {
+          expect(v.explanation).not.toMatch(/of (Tequila|Vodka) Shot/)
+        }
+      }
+    }
+  })
   it('pluralizes every unit correctly', () => {
     expect(pluralUnit('glass', 2)).toBe('glasses')
     expect(pluralUnit('shot', 2)).toBe('shots')

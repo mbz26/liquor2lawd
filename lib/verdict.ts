@@ -59,8 +59,18 @@ function selectVerses(tier: Tier, drink: Drink): Verse[] {
   return pool.slice(0, 3).map(p => p.v)
 }
 
+/** "5 tequila shots" when the name embeds its unit, else "3 glasses of Red Wine" */
+export function drinkPhrase(drink: Drink, qty: number): string {
+  const name = drink.name.toLowerCase()
+  if (name.endsWith(` ${drink.unit}`)) {
+    return `${qty} ${pluralUnit(name, qty)}`
+  }
+  return `${qty} ${pluralUnit(drink.unit, qty)} of ${drink.name}`
+}
+
 function renderApplication(template: string, drink: Drink, qty: number): string {
   return template
+    .replaceAll('{qty} {unit} of {drink}', drinkPhrase(drink, qty))
     .replaceAll('{drink}', drink.name)
     .replaceAll('{qty}', String(qty))
     .replaceAll('{unit}', pluralUnit(drink.unit, qty))
@@ -70,15 +80,6 @@ function renderApplication(template: string, drink: Drink, qty: number): string 
 export function verdictFromParams(drinkId: string, qty: string): Verdict | null {
   if (!/^\d{1,4}$/.test(qty)) return null
   return computeVerdict(drinkId, parseInt(qty, 10))
-}
-
-/** "5 tequila shots" when the name embeds its unit, else "3 glasses of Red Wine" */
-export function drinkPhrase(drink: Drink, qty: number): string {
-  const name = drink.name.toLowerCase()
-  if (name.endsWith(` ${drink.unit}`)) {
-    return `${qty} ${pluralUnit(name, qty)}`
-  }
-  return `${qty} ${pluralUnit(drink.unit, qty)} of ${drink.name}`
 }
 
 export function shareText(verdict: Verdict): string {

@@ -8,6 +8,11 @@ const cinzel = Cinzel({ subsets: ['latin'], variable: '--font-cinzel' })
 const garamond = EB_Garamond({ subsets: ['latin'], variable: '--font-garamond' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : 'http://localhost:3000'
+  ),
   title: 'Liquor2Lawd — In Vino Iudicium',
   description:
     'Confess what thou intendest to drink, and receive judgment from the scriptures.',
