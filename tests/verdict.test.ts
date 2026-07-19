@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { computeVerdict, shareText, MAX_QTY } from '@/lib/verdict'
+import { computeVerdict, shareText, pluralUnit, MAX_QTY } from '@/lib/verdict'
 import { DRINKS } from '@/data/drinks'
 
 describe('computeVerdict', () => {
@@ -50,5 +50,24 @@ describe('computeVerdict', () => {
     expect(shareText(v)).toContain('3 glasses of Red Wine')
     const one = computeVerdict('red-wine', 1)!
     expect(shareText(one)).toContain('1 glass of Red Wine')
+  })
+  it('uses adjectival phrasing for drinks whose name embeds the unit', () => {
+    const v = computeVerdict('tequila-shot', 5)!
+    expect(shareText(v)).toContain('5 tequila shots')
+    expect(shareText(v)).not.toContain('of Tequila Shot')
+  })
+  it('pins the score and verse ranking for the canonical repent case', () => {
+    const v = computeVerdict('tequila-shot', 4)!
+    expect(v.score).toBe(28)
+    const refs = computeVerdict('tequila-shot', 5)!.verses.map(x => x.ref)
+    expect(refs).toEqual(['Galatians 5:19-21', '1 Peter 4:3', 'Romans 13:13'])
+  })
+  it('pluralizes every unit correctly', () => {
+    expect(pluralUnit('glass', 2)).toBe('glasses')
+    expect(pluralUnit('shot', 2)).toBe('shots')
+    expect(pluralUnit('pint', 2)).toBe('pints')
+    expect(pluralUnit('can', 2)).toBe('cans')
+    expect(pluralUnit('jar', 2)).toBe('jars')
+    expect(pluralUnit('shot', 1)).toBe('shot')
   })
 })

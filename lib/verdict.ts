@@ -35,7 +35,7 @@ export function computeVerdict(drinkId: string, rawQty: number): Verdict | null 
   const qty = Math.min(Math.max(rawQty, MIN_QTY), MAX_QTY)
   const score = drink.sinfulness * qty
 
-  const tier = [...TIERS].reverse().find(t => score >= t.minScore)!
+  const tier = TIERS.findLast(t => score >= t.minScore)!
   const verses = selectVerses(tier, drink).map(v => ({
     ref: v.ref,
     text: v.text,
@@ -66,7 +66,16 @@ function renderApplication(template: string, drink: Drink, qty: number): string 
     .replaceAll('{unit}', pluralUnit(drink.unit, qty))
 }
 
+/** "5 tequila shots" when the name embeds its unit, else "3 glasses of Red Wine" */
+export function drinkPhrase(drink: Drink, qty: number): string {
+  const name = drink.name.toLowerCase()
+  if (name.endsWith(` ${drink.unit}`)) {
+    return `${qty} ${pluralUnit(name, qty)}`
+  }
+  return `${qty} ${pluralUnit(drink.unit, qty)} of ${drink.name}`
+}
+
 export function shareText(verdict: Verdict): string {
   const { qty, drink, tier } = verdict
-  return `Liquor2Lawd has judged my ${qty} ${pluralUnit(drink.unit, qty)} of ${drink.name}: ${tier.name} ⛪`
+  return `Liquor2Lawd has judged my ${drinkPhrase(drink, qty)}: ${tier.name} ⛪`
 }
