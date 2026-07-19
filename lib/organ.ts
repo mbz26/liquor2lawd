@@ -1,8 +1,17 @@
+let sharedCtx: AudioContext | null = null
+
+function getContext(): AudioContext {
+  if (!sharedCtx) {
+    const Ctx =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    sharedCtx = new Ctx()
+  }
+  return sharedCtx
+}
+
 export function playOrganChord() {
-  const Ctx =
-    window.AudioContext ??
-    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-  const ctx = new Ctx()
+  const ctx = getContext()
   const now = ctx.currentTime
   const gain = ctx.createGain()
   gain.gain.setValueAtTime(0.0001, now)

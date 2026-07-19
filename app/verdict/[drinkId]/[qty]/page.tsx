@@ -15,7 +15,9 @@ function verdictFromParams(drinkId: string, qty: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { drinkId, qty } = await params
   const verdict = verdictFromParams(drinkId, qty)
-  if (!verdict) return { title: 'Judgment not found — Liquor2Lawd' }
+  // Invalid params end in notFound(), which discards segment metadata and
+  // renders the 404 boundary — the layout's default metadata applies.
+  if (!verdict) return {}
   return {
     title: `${verdict.tier.name} — Liquor2Lawd`,
     description: shareText(verdict),
