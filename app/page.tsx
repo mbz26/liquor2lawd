@@ -28,13 +28,12 @@ export default function Home() {
         What dost thou intend to drink, my child?
       </h2>
 
-      <div role="tablist" aria-label="Drink categories" className="flex flex-wrap justify-center gap-2">
+      <div role="group" aria-label="Drink categories" className="flex flex-wrap justify-center gap-2">
         {CATEGORIES.map(c => (
           <button
             key={c.id}
-            role="tab"
-            aria-selected={c.id === category}
-            onClick={() => setCategory(c.id)}
+            aria-pressed={c.id === category}
+            onClick={() => { setCategory(c.id); setDrinkId(null) }}
             className={`font-display px-4 py-1 border rounded-full text-sm tracking-wide ${
               c.id === category
                 ? 'border-[var(--gold)] gilt'
@@ -91,12 +90,13 @@ export default function Home() {
           FACE JUDGMENT
         </Link>
       ) : (
-        <span
-          aria-disabled="true"
+        <button
+          type="button"
+          disabled
           className="font-display border-2 border-[var(--gold)]/30 px-10 py-4 text-xl tracking-widest opacity-40"
         >
           FACE JUDGMENT
-        </span>
+        </button>
       )}
     </div>
   )
