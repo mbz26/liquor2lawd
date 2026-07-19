@@ -1,15 +1,10 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { computeVerdict, shareText } from '@/lib/verdict'
+import { shareText, verdictFromParams } from '@/lib/verdict'
 import VerdictReveal from '@/components/VerdictReveal'
 
 interface Props {
   params: Promise<{ drinkId: string; qty: string }>
-}
-
-function verdictFromParams(drinkId: string, qty: string) {
-  if (!/^\d{1,4}$/.test(qty)) return null
-  return computeVerdict(drinkId, parseInt(qty, 10))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

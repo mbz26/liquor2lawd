@@ -7,6 +7,7 @@ const verdict = computeVerdict('tequila-shot', 5)!
 
 afterEach(() => {
   vi.unstubAllGlobals()
+  window.history.pushState({}, '', '/')
 })
 
 describe('ShareButton', () => {
@@ -17,6 +18,18 @@ describe('ShareButton', () => {
     fireEvent.click(screen.getByRole('button', { name: /proclaim thy judgment/i }))
     await waitFor(() => expect(share).toHaveBeenCalledOnce())
     expect(share.mock.calls[0][0].text).toContain('REPENT')
+  })
+  it('does nothing when the user cancels the native share sheet', async () => {
+    const share = vi
+      .fn()
+      .mockRejectedValue(Object.assign(new Error('cancel'), { name: 'AbortError' }))
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { share, clipboard: { writeText } })
+    render(<ShareButton verdict={verdict} />)
+    fireEvent.click(screen.getByRole('button', { name: /proclaim thy judgment/i }))
+    await waitFor(() => expect(share).toHaveBeenCalledOnce())
+    expect(writeText).not.toHaveBeenCalled()
+    expect(screen.queryByText(/copied unto thy clipboard/i)).toBeNull()
   })
   it('falls back to clipboard copy', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)

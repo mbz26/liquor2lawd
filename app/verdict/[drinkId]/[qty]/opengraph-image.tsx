@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
-import { computeVerdict } from '@/lib/verdict'
+import { verdictFromParams } from '@/lib/verdict'
 
+export const alt = 'Liquor2Lawd verdict card'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -17,10 +18,10 @@ export default async function Image({
   params: Promise<{ drinkId: string; qty: string }>
 }) {
   const { drinkId, qty } = await params
-  const verdict = /^\d{1,4}$/.test(qty)
-    ? computeVerdict(drinkId, parseInt(qty, 10))
-    : null
+  const verdict = verdictFromParams(drinkId, qty)
 
+  // Invalid URLs deliberately serve a generic "JUDGMENT AWAITS" card — crawlers
+  // fetch the image independently of the 404 page.
   const tierName = verdict?.tier.name ?? 'JUDGMENT AWAITS'
   const subtitle = verdict
     ? `${verdict.qty} × ${verdict.drink.name}`

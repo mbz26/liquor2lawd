@@ -66,6 +66,12 @@ function renderApplication(template: string, drink: Drink, qty: number): string 
     .replaceAll('{unit}', pluralUnit(drink.unit, qty))
 }
 
+/** Parse route params; null when the URL cannot be judged. */
+export function verdictFromParams(drinkId: string, qty: string): Verdict | null {
+  if (!/^\d{1,4}$/.test(qty)) return null
+  return computeVerdict(drinkId, parseInt(qty, 10))
+}
+
 /** "5 tequila shots" when the name embeds its unit, else "3 glasses of Red Wine" */
 export function drinkPhrase(drink: Drink, qty: number): string {
   const name = drink.name.toLowerCase()

@@ -18,8 +18,9 @@ export default function ShareButton({ verdict }: { verdict: Verdict }) {
       try {
         await navigator.share({ title: 'Liquor2Lawd', text, url })
         return
-      } catch {
-        // user dismissed the sheet, or share failed — fall through to clipboard
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return // user cancelled — do nothing
+        // real failure — fall through to clipboard
       }
     }
     try {
