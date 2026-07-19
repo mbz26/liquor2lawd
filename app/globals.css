@@ -81,7 +81,7 @@ body {
 .theme-hellfire .tier-name {
   color: var(--hellfire);
   text-shadow: 0 0 24px rgba(255, 74, 31, 0.8);
-  animation: descend 1.4s ease-out both, tremble 0.18s infinite 2.8s;
+  animation: descend 1.4s ease-out 1.2s both, tremble 0.18s infinite 2.8s;
 }
 .theme-radiance .tier-name { color: var(--radiance); text-shadow: 0 0 28px rgba(255, 247, 224, 0.9); }
 .theme-dusk .tier-name { color: var(--gold-light); }
