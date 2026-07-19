@@ -38,6 +38,6 @@ export interface Verse {
   text: string
   tiers: TierId[]
   sins: Sin[]
-  /** explanation template; placeholders {drink} {qty} {unit} */
+  /** explanation template; placeholders {drink} {qty} {unit} — note {unit} is substituted ALREADY PLURALIZED when qty > 1, so avoid idioms that need a singular unit */
   application: string
 }

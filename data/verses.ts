@@ -67,7 +67,7 @@ export const VERSES: Verse[] = [
     ref: 'Romans 14:21',
     text: 'It is good neither to eat flesh, nor to drink wine, nor any thing whereby thy brother stumbleth, or is offended, or is made weak.',
     tiers: ['caution'], sins: ['pride'],
-    application: 'Consider thy brother who stumbleth — likely because he matched thee {unit} for {unit}.',
+    application: 'Consider thy brother who stumbleth — likely because he matched thee cup for cup.',
   },
   // ---- FLIRTING WITH SIN ----
   {
@@ -86,7 +86,7 @@ export const VERSES: Verse[] = [
     ref: 'Proverbs 23:29-30',
     text: 'Who hath woe? who hath sorrow? who hath contentions? who hath babbling? who hath wounds without cause? who hath redness of eyes? They that tarry long at the wine.',
     tiers: ['flirting', 'repent'], sins: ['sloth', 'gluttony'],
-    application: 'Who hath woe? Who hath sorrow? Who hath redness of eyes? Thou shalt, by the bottom of {unit} number {qty}.',
+    application: 'Who hath woe? Who hath sorrow? Who hath redness of eyes? Thou shalt, before the last of thy {qty} {unit} of {drink} is drained.',
   },
   {
     ref: 'Proverbs 23:31-32',

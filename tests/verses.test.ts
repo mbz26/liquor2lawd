@@ -27,4 +27,16 @@ describe('verse library', () => {
       expect(v.text.length).toBeGreaterThan(20)
     }
   })
+  it('renders grammatically with plural units', () => {
+    for (const v of VERSES) {
+      const rendered = v.application
+        .replaceAll('{drink}', 'Test Drink')
+        .replaceAll('{qty}', '3')
+        .replaceAll('{unit}', 'glasses')
+      expect(rendered, v.ref).not.toMatch(/\bglasses number\b/)
+      // {unit} for {unit} renders as a plural-for-plural repeat, e.g. "glasses for glasses";
+      // deliberate singular idioms like "cup for cup" (no placeholder) are fine
+      expect(rendered, v.ref).not.toMatch(/\bglasses for glasses\b/)
+    }
+  })
 })
