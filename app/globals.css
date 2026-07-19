@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --sanctuary: #1a0710;      /* near-black burgundy */
+  --cathedral: #2b1b3d;      /* deep purple */
+  --gold: #c9a227;
+  --gold-light: #e6c96b;
+  --parchment: #f3e9d2;
+  --ink: #2b2117;
+  --hellfire: #ff4a1f;
+  --radiance: #fff7e0;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% -20%, var(--cathedral) 0%, var(--sanctuary) 65%);
+  color: var(--parchment);
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.font-display { font-family: var(--font-cinzel), serif; }
+.font-body { font-family: var(--font-garamond), serif; }
+
+.gilt {
+  color: var(--gold-light);
+  text-shadow: 0 0 18px rgba(201, 162, 39, 0.45);
+}
+
+.parchment-panel {
+  background: var(--parchment);
+  color: var(--ink);
+  border: 3px double var(--gold);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Illuminated drop cap for verse explanations */
+.illuminated::first-letter {
+  font-family: var(--font-cinzel), serif;
+  font-size: 2.6em;
+  line-height: 0.9;
+  float: left;
+  padding-right: 0.08em;
+  color: #7a1f2b;
+}
+
+/* Stained-glass framing for drink cards */
+.stained-frame {
+  border: 3px solid var(--gold);
+  border-radius: 1.5rem 1.5rem 0.25rem 0.25rem; /* arched window */
+  background: linear-gradient(160deg, rgba(201, 162, 39, 0.12), rgba(43, 27, 61, 0.6));
+  transition: box-shadow 150ms, transform 150ms;
+}
+.stained-frame:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(201, 162, 39, 0.35); }
+.stained-frame[aria-pressed="true"] {
+  box-shadow: 0 0 26px rgba(230, 201, 107, 0.7);
+  background: linear-gradient(160deg, rgba(201, 162, 39, 0.3), rgba(43, 27, 61, 0.7));
+}
+
+/* ---- Verdict reveal sequence ---- */
+@keyframes flicker {
+  0%, 100% { opacity: 0.85; } 40% { opacity: 1; } 60% { opacity: 0.7; }
+}
+.candle { animation: flicker 2.2s infinite; }
+
+@keyframes rays-swell {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+.rays { animation: rays-swell 1.6s ease-out both; animation-delay: 0.6s; }
+
+@keyframes descend {
+  from { opacity: 0; transform: translateY(-60px); letter-spacing: 0.4em; }
+  to { opacity: 1; transform: translateY(0); letter-spacing: 0.12em; }
+}
+.tier-name { animation: descend 1.4s ease-out both; animation-delay: 1.2s; }
+
+@keyframes tremble {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1px, 1px); }
+  75% { transform: translate(1px, -1px); }
+}
+.theme-hellfire .tier-name {
+  color: var(--hellfire);
+  text-shadow: 0 0 24px rgba(255, 74, 31, 0.8);
+  animation: descend 1.4s ease-out 1.2s both, tremble 0.18s infinite 2.8s;
+}
+.theme-radiance .tier-name { color: var(--radiance); text-shadow: 0 0 28px rgba(255, 247, 224, 0.9); }
+.theme-dusk .tier-name { color: var(--gold-light); }
+.theme-ember .tier-name { color: #f0913d; text-shadow: 0 0 20px rgba(240, 145, 61, 0.6); }
+
+@keyframes sermon-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sermon-card { animation: sermon-in 0.8s ease-out both; }
+.sermon-card:nth-of-type(1) { animation-delay: 2.6s; }
+.sermon-card:nth-of-type(2) { animation-delay: 3.4s; }
+.sermon-card:nth-of-type(3) { animation-delay: 4.2s; }
+.benediction { animation: sermon-in 0.8s ease-out both; animation-delay: 5s; }
+
+.wax-seal {
+  background: radial-gradient(circle at 35% 30%, #a83240, #6d1420 70%);
+  border-radius: 9999px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candle, .rays, .tier-name, .sermon-card, .benediction, .theme-hellfire .tier-name {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
